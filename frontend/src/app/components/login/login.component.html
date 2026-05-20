@@ -1,0 +1,98 @@
+<div class="login-page">
+  <div class="login-container">
+    <!-- Branding -->
+    <div class="login-header">
+      <div class="logo">
+        <span class="logo-icon">📦</span>
+        <h1>ShipTrack</h1>
+      </div>
+      <p class="subtitle">Shipment & Fleet Tracker Dashboard</p>
+    </div>
+
+    <!-- Form Card -->
+    <div class="login-card card">
+      <h2>{{ isLoginMode ? 'Sign In' : 'Create Account' }}</h2>
+      <p class="form-subtitle">
+        {{ isLoginMode ? 'Enter your credentials to access the dashboard' : 'Register a new account' }}
+      </p>
+
+      <form (ngSubmit)="onSubmit()" class="login-form">
+        <!-- Username (Register only) -->
+        <div class="form-group" *ngIf="!isLoginMode">
+          <label for="username">Username</label>
+          <input
+            id="username"
+            type="text"
+            class="form-input"
+            placeholder="Enter username"
+            [(ngModel)]="username"
+            name="username"
+            required
+          />
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            class="form-input"
+            placeholder="Enter your email"
+            [(ngModel)]="email"
+            name="email"
+            required
+          />
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            class="form-input"
+            placeholder="Enter your password"
+            [(ngModel)]="password"
+            name="password"
+            required
+          />
+        </div>
+
+        <!-- Role (Register only) -->
+        <div class="form-group" *ngIf="!isLoginMode">
+          <label for="role">Role</label>
+          <select id="role" class="form-input" [(ngModel)]="role" name="role">
+            <option value="viewer">Viewer</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+
+        <!-- Error -->
+        <div class="error-message" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary login-btn" [disabled]="isLoading">
+          {{ isLoading ? 'Please wait...' : (isLoginMode ? 'Sign In' : 'Register') }}
+        </button>
+      </form>
+
+      <!-- Toggle Mode -->
+      <p class="toggle-text">
+        {{ isLoginMode ? "Don't have an account?" : 'Already have an account?' }}
+        <a href="javascript:void(0)" (click)="toggleMode()">
+          {{ isLoginMode ? 'Register' : 'Sign In' }}
+        </a>
+      </p>
+    </div>
+
+    <!-- Demo Credentials -->
+    <div class="demo-credentials">
+      <p><strong>Demo Credentials:</strong></p>
+      <p>Admin: admin&#64;shiptrack.com / admin123</p>
+      <p>Viewer: viewer&#64;shiptrack.com / viewer123</p>
+    </div>
+  </div>
+</div>

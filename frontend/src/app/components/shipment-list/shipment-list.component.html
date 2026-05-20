@@ -1,0 +1,44 @@
+<div class="shipment-table-wrapper">
+  <!-- Loading -->
+  <div class="loading" *ngIf="isLoading">
+    <p>Loading shipments...</p>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!isLoading && shipments.length === 0">
+    <p>📭 No shipments found for the selected filter.</p>
+  </div>
+
+  <!-- Table -->
+  <table class="shipment-table" *ngIf="!isLoading && shipments.length > 0">
+    <thead>
+      <tr>
+        <th>Tracking #</th>
+        <th>Origin</th>
+        <th>Destination</th>
+        <th>Status</th>
+        <th>Carrier</th>
+        <th>ETA</th>
+        <th *ngIf="isAdmin">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of shipments" class="shipment-row">
+        <td class="tracking-num">{{ s.trackingNumber }}</td>
+        <td>{{ s.origin }}</td>
+        <td>{{ s.destination }}</td>
+        <td>
+          <span class="badge" [ngClass]="'badge-' + s.status">{{ s.status }}</span>
+        </td>
+        <td>{{ s.carrier }}</td>
+        <td>{{ s.estimatedDelivery | date: 'MMM d, y' }}</td>
+        <td *ngIf="isAdmin">
+          <div class="action-btns">
+            <button class="btn btn-outline btn-xs" (click)="onEdit(s)">Edit</button>
+            <button class="btn btn-danger btn-xs" (click)="onDelete(s._id)">Delete</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

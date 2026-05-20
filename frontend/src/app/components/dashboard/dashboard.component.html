@@ -1,0 +1,81 @@
+<div class="dashboard">
+  <!-- Top Nav -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="logo-icon">📦</span>
+      <h1 class="logo-text">ShipTrack</h1>
+    </div>
+    <div class="topbar-right">
+      <span class="user-badge">
+        <span class="user-role badge" [ngClass]="'badge-' + (authService.currentUser?.role === 'admin' ? 'in-transit' : 'pending')">
+          {{ authService.currentUser?.role }}
+        </span>
+        <span class="user-name">{{ authService.currentUser?.username }}</span>
+      </span>
+      <button class="btn btn-outline btn-sm" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- Stats Cards -->
+  <section class="stats-row">
+    <div class="stat-card" (click)="onFilterChange('all')">
+      <span class="stat-value">{{ stats.total }}</span>
+      <span class="stat-label">Total Shipments</span>
+    </div>
+    <div class="stat-card stat-transit" (click)="onFilterChange('in-transit')">
+      <span class="stat-value">{{ stats.inTransit }}</span>
+      <span class="stat-label">In Transit</span>
+    </div>
+    <div class="stat-card stat-delivered" (click)="onFilterChange('delivered')">
+      <span class="stat-value">{{ stats.delivered }}</span>
+      <span class="stat-label">Delivered</span>
+    </div>
+    <div class="stat-card stat-delayed" (click)="onFilterChange('delayed')">
+      <span class="stat-value">{{ stats.delayed }}</span>
+      <span class="stat-label">Delayed</span>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Map -->
+    <section class="map-section card">
+      <h2>Fleet Map</h2>
+      <app-map [shipments]="filteredShipments"></app-map>
+    </section>
+
+    <!-- Shipment List -->
+    <section class="list-section card">
+      <div class="list-header">
+        <h2>Shipments</h2>
+        <div class="list-actions">
+          <!-- Status Filter -->
+          <select class="form-input filter-select" [(ngModel)]="selectedStatus" (ngModelChange)="onFilterChange($event)">
+            <option value="all">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="in-transit">In Transit</option>
+            <option value="delivered">Delivered</option>
+            <option value="delayed">Delayed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+          <button class="btn btn-primary" *ngIf="authService.isAdmin" (click)="onAddNew()">+ Add Shipment</button>
+        </div>
+      </div>
+      <app-shipment-list
+        [shipments]="filteredShipments"
+        [isAdmin]="authService.isAdmin"
+        [isLoading]="isLoading"
+        (edit)="onEdit($event)"
+        (delete)="onDelete($event)"
+      ></app-shipment-list>
+    </section>
+  </div>
+
+  <!-- Shipment Form Modal (Admin only) -->
+  <app-shipment-form
+    *ngIf="showForm"
+    [shipment]="editingShipment"
+    (close)="onFormClose()"
+    (saved)="onFormSaved()"
+  ></app-shipment-form>
+</div>

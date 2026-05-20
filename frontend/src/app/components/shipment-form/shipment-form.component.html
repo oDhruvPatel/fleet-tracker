@@ -1,0 +1,79 @@
+<div class="modal-overlay" (click)="onClose()">
+  <div class="modal-content card" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>{{ shipment ? 'Edit Shipment' : 'New Shipment' }}</h2>
+      <button class="close-btn" (click)="onClose()">&times;</button>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="shipment-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="trackingNumber">Tracking #</label>
+          <input id="trackingNumber" class="form-input" [(ngModel)]="formData.trackingNumber" name="trackingNumber" placeholder="e.g. SHP-006" required />
+        </div>
+        <div class="form-group">
+          <label for="status">Status</label>
+          <select id="status" class="form-input" [(ngModel)]="formData.status" name="status">
+            <option value="pending">Pending</option>
+            <option value="in-transit">In Transit</option>
+            <option value="delivered">Delivered</option>
+            <option value="delayed">Delayed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="origin">Origin</label>
+          <input id="origin" class="form-input" [(ngModel)]="formData.origin" name="origin" placeholder="City, State" required />
+        </div>
+        <div class="form-group">
+          <label for="destination">Destination</label>
+          <input id="destination" class="form-input" [(ngModel)]="formData.destination" name="destination" placeholder="City, State" required />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="lat">Latitude</label>
+          <input id="lat" type="number" step="any" class="form-input" [(ngModel)]="formData.lat" name="lat" required />
+        </div>
+        <div class="form-group">
+          <label for="lng">Longitude</label>
+          <input id="lng" type="number" step="any" class="form-input" [(ngModel)]="formData.lng" name="lng" required />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="carrier">Carrier</label>
+          <input id="carrier" class="form-input" [(ngModel)]="formData.carrier" name="carrier" placeholder="Fleet name" />
+        </div>
+        <div class="form-group">
+          <label for="weight">Weight (kg)</label>
+          <input id="weight" type="number" class="form-input" [(ngModel)]="formData.weight" name="weight" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="estimatedDelivery">Estimated Delivery</label>
+        <input id="estimatedDelivery" type="date" class="form-input" [(ngModel)]="formData.estimatedDelivery" name="estimatedDelivery" />
+      </div>
+
+      <div class="form-group">
+        <label for="notes">Notes</label>
+        <textarea id="notes" class="form-input" rows="3" [(ngModel)]="formData.notes" name="notes" placeholder="Additional notes..."></textarea>
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-outline" (click)="onClose()">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Saving...' : (shipment ? 'Update' : 'Create') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
